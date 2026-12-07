@@ -1,0 +1,19 @@
+﻿特征名,类别,定义,计算公式,预期方向,缺失处理,备注
+资产负债率,偿债,总负债占总资产比重,total_liabilities/total_assets,+（越高越危险）,行业中位数（训练期）,全局Top1驱动 v1
+流动比率,偿债,流动资产对流动负债覆盖,current_assets/current_liabilities,-,行业中位数（训练期）,短期偿债能力
+现金比率,偿债,货币资金对流动负债覆盖,cash/current_liabilities,-,行业中位数（训练期）,v2口径下Top1驱动
+利息保障倍数,偿债,息税前利润对利息覆盖,ebit/interest_expense,-,行业中位数（训练期）,<1 时付息困难
+净利率,盈利,净利润率,net_profit/revenue,-,行业中位数（训练期）,
+毛利率,盈利,毛利率,gross_profit/revenue,-,行业中位数（训练期）,
+总资产净利率,盈利,ROA,net_profit/total_assets,-,行业中位数（训练期）,
+净资产收益率,盈利,ROE,net_profit/equity,-,行业中位数（训练期）,
+存货周转率,营运,存货变现速度,revenue/inventory,-,行业中位数（训练期）,分母为0记缺失
+应收账款周转率,营运,回款速度,revenue/receivables,-,行业中位数（训练期）,分母为0记缺失
+总资产周转率,营运,资产使用效率,revenue/total_assets,+（低效率预示风险）,行业中位数（训练期）,
+现金流资产比,现金流,经营现金流强度,operating_cash_flow/total_assets,-,行业中位数（训练期）,
+现金流流动负债比,现金流,现金流对短债覆盖,operating_cash_flow/current_liabilities,-,行业中位数（训练期）,
+营收增长率,成长,收入同比,revenue/revenue_prev-1,-,行业中位数（训练期）,v1 Top3驱动（负向保护）
+净利润增长率,成长,利润同比,net_profit/net_profit_prev-1,-,行业中位数（训练期）,分母≤0记缺失
+非标审计意见,治理审计,审计意见是否非标,audit_opinion,+（非标更危险）,无缺失,与年报同日披露；与警示存在同源性，报告已注明
+股权质押比例,治理审计,控股股东质押比例,pledge_ratio,+（高质押更危险）,无缺失,中登持续披露口径
+规模对数,治理审计,公司规模,ln(employees),-（规模效应）,无缺失,
